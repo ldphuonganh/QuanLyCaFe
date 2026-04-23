@@ -1,0 +1,374 @@
+USE [master]
+GO
+/****** Object:  Database [QuanLyCafe]    Script Date: 19/04/2026 9:04:24 SA ******/
+CREATE DATABASE [QuanLyCafe]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'QuanLyCafe', FILENAME = N'D:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\QuanLyCafe.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'QuanLyCafe_log', FILENAME = N'D:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\QuanLyCafe_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [QuanLyCafe] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [QuanLyCafe].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [QuanLyCafe] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [QuanLyCafe] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [QuanLyCafe] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [QuanLyCafe] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [QuanLyCafe] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [QuanLyCafe] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [QuanLyCafe] SET  MULTI_USER 
+GO
+ALTER DATABASE [QuanLyCafe] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [QuanLyCafe] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [QuanLyCafe] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [QuanLyCafe] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [QuanLyCafe] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [QuanLyCafe] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [QuanLyCafe] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [QuanLyCafe] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [QuanLyCafe]
+GO
+/****** Object:  Table [dbo].[Ban]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Ban](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TenBan] [nvarchar](50) NULL,
+	[KhuVuc] [nvarchar](50) NULL,
+	[TrangThai] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ChiTietHoaDon]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ChiTietHoaDon](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[IdHoaDon] [int] NULL,
+	[IdDoUong] [int] NULL,
+	[SoLuong] [int] NULL,
+	[GhiChu] [nvarchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[DoUong]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DoUong](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TenDoUong] [nvarchar](100) NULL,
+	[GiaBan] [float] NULL,
+	[IdLoai] [int] NULL,
+	[HinhAnh] [nvarchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[HoaDon]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[HoaDon](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[IdBan] [int] NULL,
+	[IdNhanVien] [int] NULL,
+	[IdKhachHang] [int] NULL,
+	[NgayTao] [datetime] NULL,
+	[TrangThai] [nvarchar](20) NULL,
+	[TongTien] [float] NULL,
+	[NgayThanhToan] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[KhachHang]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[KhachHang](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[HoTen] [nvarchar](100) NULL,
+	[SoDienThoai] [nvarchar](15) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[LoaiDoUong]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[LoaiDoUong](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TenLoai] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[TaiKhoan]    Script Date: 19/04/2026 9:04:25 SA ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[TaiKhoan](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[HoTen] [nvarchar](100) NULL,
+	[TenDangNhap] [nvarchar](50) NULL,
+	[MatKhau] [nvarchar](50) NULL,
+	[VaiTro] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Ban] ON 
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (1, N'Bàn 1', N'Tầng 1', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (2, N'Bàn 2', N'Tầng 1', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (3, N'Bàn 3', N'Tầng 2', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (4, N'Bàn 4', N'Tầng 2', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (6, N'Bàn 3', N'Tầng 1', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (7, N'Bàn 4', N'Tầng 1', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (8, N'Bàn 5', N'Tầng 1', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (9, N'Bàn 1', N'Tầng 2', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (10, N'Bàn 2', N'Tầng 2', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (11, N'Bàn 5', N'Tầng 2', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (12, N'Bàn 1', N'Ngoài trời', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (13, N'Bàn 2', N'Ngoài trời', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (14, N'Bàn 3', N'Ngoài trời', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (15, N'Bàn 4', N'Ngoài trời', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (16, N'Bàn 5', N'Ngoài trời', N'Trống')
+GO
+INSERT [dbo].[Ban] ([Id], [TenBan], [KhuVuc], [TrangThai]) VALUES (17, N'Bàn 6', N'Tầng 1', N'Ẩn')
+GO
+SET IDENTITY_INSERT [dbo].[Ban] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ChiTietHoaDon] ON 
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (1, 1, 1, 2, N'Đá nhiều')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (2, 1, 2, 1, N'')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (3, 2, 2, 2, N'')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (4, 2, 3, 1, N'Ít đường')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (5, 3, 1, 3, N'')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (6, 3, 3, 2, N'Nhiều đường')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (7, 4, 3, 1, N'')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (8, 5, 3, 1, N'nhiều sữa')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (9, 5, 9, 3, N'đấ')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (10, 6, 5, 1, N'')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (11, 7, 3, 1, N'nhiều đá')
+GO
+INSERT [dbo].[ChiTietHoaDon] ([Id], [IdHoaDon], [IdDoUong], [SoLuong], [GhiChu]) VALUES (12, 7, 3, 1, N'nhiều sữa')
+GO
+SET IDENTITY_INSERT [dbo].[ChiTietHoaDon] OFF
+GO
+SET IDENTITY_INSERT [dbo].[DoUong] ON 
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (1, N'Cà phê đen', 25000, 1, N'cafe-den.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (2, N'Cà phê sữa', 25000, 6, N'cafe-sua.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (3, N'Trà đào', 30000, 1, N'tra-dao.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (4, N'Trà chanh', 20000, 2, N'tra-chanh.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (5, N'Nước ép cam', 35000, 3, N'nuoc-ep-cam.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (6, N'Trà đào cam sả', 25000, 3, N'tra-dao-cam-xa.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (8, N'Bánh mousse', 30000, 6, N'banh-mousse.jpg')
+GO
+INSERT [dbo].[DoUong] ([Id], [TenDoUong], [GiaBan], [IdLoai], [HinhAnh]) VALUES (9, N'Bánh flan', 20000, 6, N'banh-flan.jpg')
+GO
+SET IDENTITY_INSERT [dbo].[DoUong] OFF
+GO
+SET IDENTITY_INSERT [dbo].[HoaDon] ON 
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (1, 1, 2, 6, CAST(N'2026-04-16T10:00:00.000' AS DateTime), N'Đã thanh toán', 150000, CAST(N'2026-04-16T10:30:00.000' AS DateTime))
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (2, 2, 1, 7, CAST(N'2026-04-17T14:00:00.000' AS DateTime), N'Đã thanh toán', 250000, CAST(N'2026-04-17T14:45:00.000' AS DateTime))
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (3, 1, 2, 4, CAST(N'2026-04-18T18:00:00.000' AS DateTime), N'Đã thanh toán', 320000, CAST(N'2026-04-18T18:30:00.000' AS DateTime))
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (4, 12, 1, 6, CAST(N'2026-04-18T23:56:59.700' AS DateTime), N'Đã thanh toán', 30000, CAST(N'2026-04-19T00:03:00.330' AS DateTime))
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (5, 9, 5, 6, CAST(N'2026-04-19T00:05:10.633' AS DateTime), N'Đã thanh toán', 90000, CAST(N'2026-04-19T00:05:30.053' AS DateTime))
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (6, 12, 1, NULL, CAST(N'2026-04-19T00:22:17.927' AS DateTime), N'Đã thanh toán', 35000, CAST(N'2026-04-19T00:24:53.027' AS DateTime))
+GO
+INSERT [dbo].[HoaDon] ([Id], [IdBan], [IdNhanVien], [IdKhachHang], [NgayTao], [TrangThai], [TongTien], [NgayThanhToan]) VALUES (7, 12, 1, 4, CAST(N'2026-04-19T08:54:29.340' AS DateTime), N'Đã thanh toán', 60000, CAST(N'2026-04-19T08:54:49.520' AS DateTime))
+GO
+SET IDENTITY_INSERT [dbo].[HoaDon] OFF
+GO
+SET IDENTITY_INSERT [dbo].[KhachHang] ON 
+GO
+INSERT [dbo].[KhachHang] ([Id], [HoTen], [SoDienThoai]) VALUES (1, N'Lê Văn C', N'0123456789')
+GO
+INSERT [dbo].[KhachHang] ([Id], [HoTen], [SoDienThoai]) VALUES (4, N'Lê Thị M', N'0000123455')
+GO
+INSERT [dbo].[KhachHang] ([Id], [HoTen], [SoDienThoai]) VALUES (6, N'Trần Văn Mi', N'0123456788')
+GO
+INSERT [dbo].[KhachHang] ([Id], [HoTen], [SoDienThoai]) VALUES (7, N'Vũ Văn D', N'0321565646')
+GO
+INSERT [dbo].[KhachHang] ([Id], [HoTen], [SoDienThoai]) VALUES (9, N'Nguyễn Thị N', N'0111111111')
+GO
+SET IDENTITY_INSERT [dbo].[KhachHang] OFF
+GO
+SET IDENTITY_INSERT [dbo].[LoaiDoUong] ON 
+GO
+INSERT [dbo].[LoaiDoUong] ([Id], [TenLoai]) VALUES (1, N'Cà phê ')
+GO
+INSERT [dbo].[LoaiDoUong] ([Id], [TenLoai]) VALUES (2, N'Trà')
+GO
+INSERT [dbo].[LoaiDoUong] ([Id], [TenLoai]) VALUES (3, N'Nước ép')
+GO
+INSERT [dbo].[LoaiDoUong] ([Id], [TenLoai]) VALUES (6, N'Tráng miệng')
+GO
+SET IDENTITY_INSERT [dbo].[LoaiDoUong] OFF
+GO
+SET IDENTITY_INSERT [dbo].[TaiKhoan] ON 
+GO
+INSERT [dbo].[TaiKhoan] ([Id], [HoTen], [TenDangNhap], [MatKhau], [VaiTro]) VALUES (1, N'Nguyễn Văn An', N'admin', N'E10ADC3949BA59ABBE56E057F20F883E', N'admin')
+GO
+INSERT [dbo].[TaiKhoan] ([Id], [HoTen], [TenDangNhap], [MatKhau], [VaiTro]) VALUES (2, N'Trần Thị Bi', N'nv1', N'E10ADC3949BA59ABBE56E057F20F883E', N'staff')
+GO
+INSERT [dbo].[TaiKhoan] ([Id], [HoTen], [TenDangNhap], [MatKhau], [VaiTro]) VALUES (5, N'Trần Văn D', N'nv2', N'E10ADC3949BA59ABBE56E057F20F883E', N'NhanVien')
+GO
+SET IDENTITY_INSERT [dbo].[TaiKhoan] OFF
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ__TaiKhoan__55F68FC0B09EE5E9]    Script Date: 19/04/2026 9:04:25 SA ******/
+ALTER TABLE [dbo].[TaiKhoan] ADD UNIQUE NONCLUSTERED 
+(
+	[TenDangNhap] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Ban] ADD  DEFAULT (N'Trống') FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[HoaDon] ADD  DEFAULT (getdate()) FOR [NgayTao]
+GO
+ALTER TABLE [dbo].[HoaDon] ADD  DEFAULT (N'Chưa thanh toán') FOR [TrangThai]
+GO
+ALTER TABLE [dbo].[ChiTietHoaDon]  WITH CHECK ADD FOREIGN KEY([IdDoUong])
+REFERENCES [dbo].[DoUong] ([Id])
+GO
+ALTER TABLE [dbo].[ChiTietHoaDon]  WITH CHECK ADD FOREIGN KEY([IdHoaDon])
+REFERENCES [dbo].[HoaDon] ([Id])
+GO
+ALTER TABLE [dbo].[DoUong]  WITH CHECK ADD FOREIGN KEY([IdLoai])
+REFERENCES [dbo].[LoaiDoUong] ([Id])
+GO
+ALTER TABLE [dbo].[HoaDon]  WITH CHECK ADD FOREIGN KEY([IdBan])
+REFERENCES [dbo].[Ban] ([Id])
+GO
+ALTER TABLE [dbo].[HoaDon]  WITH CHECK ADD FOREIGN KEY([IdKhachHang])
+REFERENCES [dbo].[KhachHang] ([Id])
+GO
+ALTER TABLE [dbo].[HoaDon]  WITH CHECK ADD FOREIGN KEY([IdNhanVien])
+REFERENCES [dbo].[TaiKhoan] ([Id])
+GO
+USE [master]
+GO
+ALTER DATABASE [QuanLyCafe] SET  READ_WRITE 
+GO

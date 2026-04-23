@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DAL.Models.Ban">
+    <Position X="3" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABACAAABAAAAAABAAAAAAAAAAQAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Ban.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAL.Models.ChiTietHoaDon">
+    <Position X="5" Y="0.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AEACAAAAEAAAAAAAAAAAAAAAAAJAAAAAAAAAAAiAAAA=</HashCode>
+      <FileName>Models\ChiTietHoaDon.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="IdDoUongNavigation" />
+      <Property Name="IdHoaDonNavigation" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DAL.Models.DoUong">
+    <Position X="8.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAIAAAAAAACAAAIAIAAAAAAAgAAAAAAAAAAABAA=</HashCode>
+      <FileName>Models\DoUong.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="IdLoaiNavigation" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DAL.Models.HoaDon">
+    <Position X="8" Y="0.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>ABECAAAAAAAAAAAAAAoAEQgAAAAAgAAAAAAAAAEAKAA=</HashCode>
+      <FileName>Models\HoaDon.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="IdKhachHangNavigation" />
+      <Property Name="IdNhanVienNavigation" />
+      <Property Name="IdBanNavigation" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DAL.Models.KhachHang">
+    <Position X="3.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAABQAAABAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\KhachHang.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAL.Models.LoaiDoUong">
+    <Position X="0.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAQAAAA=</HashCode>
+      <FileName>Models\LoaiDoUong.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DAL.Models.TaiKhoan">
+    <Position X="1.25" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAGAABAAAAAACBQAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TaiKhoan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
